@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roman Fitness</title>
+    <!-- Importing the Inter Font for a modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+</head>
+<style>
+    /* ----------------------------------- */
+    /* 1. CSS VARIABLES & BASE STYLES      */
+    /* ----------------------------------- */
+    :root {
+        --primary-color: #00bcd4; /* A vibrant blue-cyan for highlights */
+        --text-color: #f0f0f0;
+        --dark-bg: rgba(0, 0, 0, 0.7);
+        --transparent-dark: rgba(9, 3, 3, 0.26);
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        font-family: 'Inter', sans-serif;
+        color: var(--text-color);
+        /* Background settings */
+        background: url("https://img.pikbest.com/wp/202405/sleek-gym-equipment-displayed-against-dark-background-in-3d-rendering_9832485.jpg!w700wp") no-repeat center center fixed;
+        background-size: cover;
+        position: relative; /* Needed for the overlay pseudo-element */
+    }
+
+    /* Dark Overlay for better text legibility over the image */
+    body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.55); /* Deeper overlay */
+        z-index: -1;
+    }
+    
+    /* Global transition for smooth state changes */
+    * {
+        transition: all 0.3s ease-in-out;
+    }
+
+    /* ----------------------------------- */
+    /* 2. HEADER & NAVIGATION STYLES       */
+    /* ----------------------------------- */
+
+    .header {
+        display: flex;
+        flex-wrap: wrap; /* Allows wrapping on smaller screens */
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 40px;
+        position: relative; /* Adjusted to relative/static flow */
+        background-color: var(--transparent-dark);
+        backdrop-filter: blur(5px);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+    
+    /* Base positioning for desktop (overriding user's original absolute positioning) */
+    .left, .mid, .right {
+        position: static;
+        width: auto;
+        margin: 0;
+    }
+
+    .left {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .mid {
+        flex-grow: 1;
+        text-align: center;
+    }
+
+    .navbar {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+    }
+
+    .navbar li {
+        display: inline-block;
+        font-size: 1rem; /* Clearer font size */
+    }
+
+    .navbar li a {
+        color: var(--text-color);
+        text-decoration: none;
+        padding: 10px 15px;
+        display: inline-block; /* Essential for padding/hover area */
+        /* Fixed original HTML: adding link text inside <a> tags */
+    }
+
+    .navbar li:hover a,
+    .navbar .active a { /* Ensure hover applies to the link content */
+        color: var(--primary-color);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+
+    .imgrom {
+        height: 45px;
+        width: 45px;
+        border-radius: 50%;
+        object-fit: cover;
+        /* Removing old negative margins */
+        margin: 0;
+    }
+
+    .rom {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--primary-color);
+        /* Removing old negative margins */
+        margin: 0;
+        width: auto;
+    }
+
+    .right {
+        display: flex;
+        gap: 10px;
+    }
+
+    .btn {
+        background-color: transparent;
+        color: var(--text-color);
+        border-radius: 8px;
+        font-size: 0.9rem;
+        cursor: pointer;
+        padding: 10px 15px;
+        border: 2px solid var(--primary-color);
+        transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+    }
+    
+    .btn:hover {
+        background-color: var(--primary-color);
+        color: #000;
+    }
+
+
+    /* ----------------------------------- */
+    /* 3. FORM CONTAINER STYLES            */
+    /* ----------------------------------- */
+
+    .container {
+        /* Modern Glassmorphism effect */
+        background-color: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        
+        width: 90%;
+        max-width: 350px;
+        border-radius: 15px;
+        color: white;
+        padding: 30px;
+        text-align: center;
+        margin: 80px auto; /* Default to centered positioning */
+    }
+    
+    .container h1 {
+        margin-top: 0;
+        color: var(--primary-color);
+        font-weight: 700;
+        font-size: 1.8rem;
+    }
+
+    input {
+        margin: 10px 0;
+        width: 100%;
+        padding: 10px;
+        text-align: left;
+        border-radius: 8px;
+        height: auto;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        background-color: rgba(0, 0, 0, 0.3);
+        color: var(--text-color);
+        font-size: 1rem;
+    }
+    
+    input::placeholder {
+        color: rgba(255, 255, 255, 0.6);
+    }
+    
+    input:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 5px var(--primary-color);
+    }
+
+    .container button {
+        width: 100%;
+        margin-top: 25px;
+        height: 40px;
+        background-color: var(--primary-color);
+        color: #111;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        border-radius: 8px;
+        transition: transform 0.2s;
+    }
+
+    .container button:hover {
+        background-color: #00a0b8; /* Slightly darker */
+        transform: translateY(-2px);
+    }
+
+
+    /* ----------------------------------- */
+    /* 4. RESPONSIVENESS (MEDIA QUERIES)   */
+    /* ----------------------------------- */
+
+    /* Desktop (>= 992px): Override container positioning for desktop floating form */
+    @media (min-width: 992px) {
+        .header {
+            padding: 15px 60px;
+        }
+
+        .mid {
+            flex-grow: 1;
+            margin: 0 20px;
+        }
+
+        /* Float the form container on the right side of the screen */
+        .container {
+            position: absolute;
+            top: 50%;
+            right: 60px;
+            transform: translateY(-50%);
+            margin: 0;
+            width: 380px;
+        }
+    }
+
+
+    /* Tablet (768px - 991px) */
+    @media (max-width: 991px) {
+        
+        .header {
+            padding: 10px 20px;
+            /* Header elements wrap */
+            flex-wrap: wrap; 
+        }
+
+        .left {
+            width: 30%;
+        }
+
+        .right {
+            width: 65%;
+            justify-content: flex-end;
+        }
+        
+        .mid {
+            order: 3; /* Push navigation below buttons */
+            width: 100%;
+            margin-top: 15px;
+        }
+        
+        .navbar li a {
+            padding: 8px 10px;
+        }
+
+        .container {
+            position: static;
+            margin: 40px auto;
+            max-width: 500px;
+        }
+    }
+
+
+    /* Mobile (Max 767px) */
+    @media (max-width: 767px) {
+        
+        .header {
+            flex-direction: column;
+            padding: 10px 10px;
+        }
+        
+        /* Stack all header sections */
+        .left, .mid, .right {
+            width: 100%;
+            justify-content: center;
+            text-align: center;
+            margin: 8px 0;
+        }
+
+        /* Logo and name in a column or centered */
+        .left {
+            flex-direction: column;
+        }
+        
+        /* Stack navigation links */
+        .navbar {
+            flex-direction: column;
+            gap: 5px;
+        }
+        .navbar li {
+            display: block;
+        }
+        .navbar li a {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Stack buttons */
+        .right {
+            flex-direction: column;
+            gap: 8px;
+        }
+        .btn {
+            width: 100%;
+            padding: 12px;
+        }
+        
+        /* Form container is full width on mobile */
+        .container {
+            margin: 30px auto;
+            width: 90%;
+            padding: 20px;
+        }
+    }
+
+</style>
+
+<body>
+    <header class="header">
+        <!-- left box for logo -->
+        <div class="left">
+            <!-- NOTE: Using a placeholder image with the logo text for reliability -->
+            <img class="imgrom" src="roman 3.avif" alt="Shahid Fitness Logo">
+            <div class="rom">Shahid Fitness</div>
+        </div>
+        <!-- mid box for navbar -->
+        <div class="mid">
+            <ul class="navbar">
+                <!-- Corrected HTML: Added link text inside <a> tags -->
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#">About us</a></li>
+                <li><a href="#">Fitness calculater</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </div>
+        <!-- right box for button -->
+        <div class="right">
+            <button class="btn">CALL US</button>
+            <button class="btn">EMAIL US</button>
+        </div>
+        
+        <!-- Form Container -->
+    </header>
+    <div class="container">
+        <h1>Shahid Fitness</h1>
+        <!-- NOTE: Wrapped inputs in a functional form structure for semantic correctness -->
+        <form onsubmit="event.preventDefault(); alert('Form submitted successfully!');">
+            <input type="text" placeholder="Enter name" required>
+            <input type="number" placeholder="Enter Age" required>
+            <input type="email" placeholder="Enter mail" required>
+            <input type="tel" placeholder="Mobile no" required>
+            <button class="btn" type="submit">SUBMIT</button>
+        </form>
+    </div>
+</body>
+
+</html>
